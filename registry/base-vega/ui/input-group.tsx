@@ -1,5 +1,5 @@
 // Derivado do Foglamp (https://github.com/foglamp-labs/foglamp, packages/ui/src/components/input-group.tsx @ 2bc3bb5), Apache-2.0.
-// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*.
+// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*; group-has sem efeito removido do addon block-start (o pt-2 já está na base); idem no block-end.
 "use client";
 
 import { type VariantProps, cva } from "class-variance-authority";
@@ -34,9 +34,9 @@ const inputGroupAddonVariants = cva(
 				"inline-end":
 					"order-last pr-2.5 has-[>button]:-mr-1 has-[>kbd]:mr-[-0.15rem]",
 				"block-start":
-					"order-first w-full justify-start px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2",
+					"order-first w-full justify-start px-2.5 pt-2 [.border-b]:pb-2",
 				"block-end":
-					"order-last w-full justify-start px-2.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2",
+					"order-last w-full justify-start px-2.5 pb-2 [.border-t]:pt-2",
 			},
 		},
 		defaultVariants: {

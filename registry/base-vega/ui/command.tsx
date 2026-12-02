@@ -1,5 +1,5 @@
 // Derivado do Foglamp (https://github.com/foglamp-labs/foglamp, packages/ui/src/components/command.tsx @ 2bc3bb5), Apache-2.0.
-// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*.
+// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*; o check do CommandItem some pelo atalho irmão, sem group-has.
 "use client";
 
 import { Command as CommandPrimitive } from "cmdk";
@@ -164,7 +164,7 @@ function CommandItem({
 			{...props}
 		>
 			{children}
-			<IconCheck className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+			<IconCheck className="ml-auto opacity-0 [[data-slot=command-shortcut]~&]:hidden group-data-[checked=true]/command-item:opacity-100" />
 		</CommandPrimitive.Item>
 	);
 }

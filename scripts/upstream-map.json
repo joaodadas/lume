@@ -7,7 +7,9 @@
     },
     "registry/base-vega/ui/alert-dialog.tsx": {
       "upstream": "packages/ui/src/components/alert-dialog.tsx",
-      "patches": []
+      "patches": [
+        "o AlertDialogTitle vai para a coluna 2 pela mídia irmã, sem group-has"
+      ]
     },
     "registry/base-vega/ui/pagination.tsx": {
       "upstream": "packages/ui/src/components/pagination.tsx",
@@ -35,7 +37,10 @@
     },
     "registry/base-vega/ui/input-group.tsx": {
       "upstream": "packages/ui/src/components/input-group.tsx",
-      "patches": []
+      "patches": [
+        "group-has sem efeito removido do addon block-start (o pt-2 já está na base)",
+        "idem no block-end"
+      ]
     },
     "registry/base-vega/ui/popover.tsx": {
       "upstream": "packages/ui/src/components/popover.tsx",
@@ -67,7 +72,10 @@
     },
     "registry/base-vega/ui/field.tsx": {
       "upstream": "packages/ui/src/components/field.tsx",
-      "patches": []
+      "patches": [
+        "o Field passa por variável o text-balance da descrição e o esmaecido do Checkbox",
+        "o FieldDescription lê o text-wrap da variável, sem group-has"
+      ]
     },
     "registry/base-vega/ui/scroll-area.tsx": {
       "upstream": "packages/ui/src/components/scroll-area.tsx",
@@ -109,11 +117,17 @@
     },
     "registry/base-vega/ui/alert.tsx": {
       "upstream": "packages/ui/src/components/alert.tsx",
-      "patches": []
+      "patches": [
+        "o AlertTitle vai para a coluna 2 pelo ícone irmão, sem group-has"
+      ]
     },
     "registry/base-vega/ui/combobox.tsx": {
       "upstream": "packages/ui/src/components/combobox.tsx",
-      "patches": []
+      "patches": [
+        "o ComboboxClear vem antes do gatilho no DOM",
+        "idem",
+        "o gatilho some pelo limpar irmão, sem group-has"
+      ]
     },
     "registry/base-vega/ui/switch.tsx": {
       "upstream": "packages/ui/src/components/switch.tsx",
@@ -137,11 +151,16 @@
     },
     "registry/base-vega/ui/command.tsx": {
       "upstream": "packages/ui/src/components/command.tsx",
-      "patches": []
+      "patches": [
+        "o check do CommandItem some pelo atalho irmão, sem group-has"
+      ]
     },
     "registry/base-vega/ui/item.tsx": {
       "upstream": "packages/ui/src/components/item.tsx",
-      "patches": []
+      "patches": [
+        "o Item com descrição passa o alinhamento da mídia por variável",
+        "o ItemMedia lê o alinhamento da variável, sem group-has"
+      ]
     },
     "registry/base-vega/ui/toggle-group.tsx": {
       "upstream": "packages/ui/src/components/toggle-group.tsx",
@@ -149,7 +168,10 @@
     },
     "registry/base-vega/ui/avatar.tsx": {
       "upstream": "packages/ui/src/components/avatar.tsx",
-      "patches": []
+      "patches": [
+        "o AvatarGroup passa o tamanho da contagem por variável",
+        "o AvatarGroupCount lê o tamanho da variável, sem group-has"
+      ]
     },
     "registry/base-vega/ui/menubar.tsx": {
       "upstream": "packages/ui/src/components/menubar.tsx",
@@ -171,7 +193,9 @@
       "upstream": "packages/ui/src/components/sidebar.tsx",
       "patches": [
         "hsl() removido do variant outline (os tokens são oklch, hsl(var()) é CSS inválido)",
-        "idem para --sidebar-accent"
+        "idem para --sidebar-accent",
+        "o SidebarMenuItem com ⋯ passa o recuo do botão por variável",
+        "o SidebarMenuButton lê o recuo da variável, sem group-has"
       ]
     },
     "registry/base-vega/ui/table.tsx": {
@@ -196,7 +220,9 @@
     },
     "registry/base-vega/ui/checkbox.tsx": {
       "upstream": "packages/ui/src/components/checkbox.tsx",
-      "patches": []
+      "patches": [
+        "o Checkbox lê o esmaecido do Field por variável, sem group-has"
+      ]
     },
     "registry/base-vega/ui/spinner.tsx": {
       "upstream": "packages/ui/src/components/spinner.tsx",

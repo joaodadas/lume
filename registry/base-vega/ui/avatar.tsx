@@ -1,5 +1,5 @@
 // Derivado do Foglamp (https://github.com/foglamp-labs/foglamp, packages/ui/src/components/avatar.tsx @ 2bc3bb5), Apache-2.0.
-// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*.
+// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*; o AvatarGroup passa o tamanho da contagem por variável; o AvatarGroupCount lê o tamanho da variável, sem group-has.
 "use client";
 
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
@@ -78,6 +78,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
 			data-slot="avatar-group"
 			className={cn(
 				"group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+				"has-data-[size=lg]:[--avatar-group-count-size:calc(var(--spacing)*10)] has-data-[size=lg]:[--avatar-group-count-icon:calc(var(--spacing)*5)] has-data-[size=sm]:[--avatar-group-count-size:calc(var(--spacing)*6)] has-data-[size=sm]:[--avatar-group-count-icon:calc(var(--spacing)*3)]",
 				className,
 			)}
 			{...props}
@@ -93,7 +94,7 @@ function AvatarGroupCount({
 		<div
 			data-slot="avatar-group-count"
 			className={cn(
-				"relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+				"relative flex size-[var(--avatar-group-count-size,calc(var(--spacing)*8))] shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background [&>svg]:size-[var(--avatar-group-count-icon,calc(var(--spacing)*4))]",
 				className,
 			)}
 			{...props}

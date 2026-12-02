@@ -1,5 +1,5 @@
 // Derivado do Foglamp (https://github.com/foglamp-labs/foglamp, packages/ui/src/components/combobox.tsx @ 2bc3bb5), Apache-2.0.
-// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*.
+// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*; o ComboboxClear vem antes do gatilho no DOM; idem; o gatilho some pelo limpar irmão, sem group-has.
 "use client";
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
@@ -69,6 +69,8 @@ function ComboboxInput({
 				{...props}
 			/>
 			<InputGroupAddon align="inline-end">
+				{/* O limpar vem antes do gatilho no DOM: o gatilho some pelo irmão anterior, e os dois nunca aparecem juntos. */}
+				{showClear && <ComboboxClear disabled={disabled} />}
 				{showTrigger && (
 					<InputGroupButton
 						size="icon-xs"
@@ -79,11 +81,10 @@ function ComboboxInput({
 						// is wrong here — tell Base UI it's a native button explicitly.
 						nativeButton
 						data-slot="input-group-button"
-						className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+						className="[[data-slot=combobox-clear]~&]:hidden data-pressed:bg-transparent"
 						disabled={disabled}
 					/>
 				)}
-				{showClear && <ComboboxClear disabled={disabled} />}
 			</InputGroupAddon>
 			{children}
 		</InputGroup>

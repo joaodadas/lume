@@ -56,8 +56,13 @@ import { NavIcon } from "./nav-icon";
 // alvo. Passo de 36 px com pílula de 32 (32 por 36 no trilho), e o anel de
 // foco entra para contornar a pílula. Um after com inset negativo não serve:
 // o overflow-hidden do botão corta. Na gaveta, h-12 dá pílula de 44 px.
+// O canto da contagem (COUNT_CORNER) entra no item que a mostra.
 export const NAV_BUTTON =
-  "relative h-9 border-y-2 border-transparent bg-clip-padding focus-visible:ring-inset group-has-data-[sidebar=menu-badge]/menu-item:pr-8 group-data-[collapsible=icon]:h-9! group-data-[collapsible=icon]:p-1.75! in-data-[mobile=true]:h-12";
+  "relative h-9 border-y-2 border-transparent bg-clip-padding focus-visible:ring-inset group-data-[collapsible=icon]:h-9! group-data-[collapsible=icon]:p-1.75! in-data-[mobile=true]:h-12";
+
+// Recuo do rótulo quando a contagem ocupa o canto. O ⋯ já reserva o canto
+// pelo SidebarMenuItem.
+const COUNT_CORNER = "pr-8";
 
 // O primitivo centra badge e ⋯ (20 px) no botão de 32 px com top-1.5; aqui o
 // botão tem 36 px, e 48 na gaveta.
@@ -66,9 +71,11 @@ const SIDE_TOP =
 
 // Contagem e ⋯ dividem o canto: a contagem some quando o ⋯ aparece. Na gaveta
 // o ⋯ fica sempre visível, então a contagem anda para a esquerda dele e o
-// rótulo para antes dos dois (BOTH_IN_DRAWER).
+// rótulo para antes dos dois (BOTH_IN_DRAWER). Com o menu do ⋯ aberto a
+// contagem some pelo irmão anterior: o ⋯ vem antes dela no DOM (os dois são
+// absolutos, a ordem não muda a tela, e a contagem não recebe clique).
 const COUNT_UNDER_ACTION =
-  "md:group-hover/menu-item:opacity-0 md:group-focus-within/menu-item:opacity-0 md:group-has-[[data-sidebar=menu-action][aria-expanded=true]]/menu-item:opacity-0 in-data-[mobile=true]:right-7";
+  "md:group-hover/menu-item:opacity-0 md:group-focus-within/menu-item:opacity-0 md:[[data-sidebar=menu-action][aria-expanded=true]~&]:opacity-0 in-data-[mobile=true]:right-7";
 const BOTH_IN_DRAWER = "in-data-[mobile=true]:pr-14!";
 
 // No item com filhos, hover e foco valem só para a linha do pai
@@ -77,13 +84,13 @@ const BOTH_IN_DRAWER = "in-data-[mobile=true]:pr-14!";
 const ROW_ACTION =
   "md:opacity-0 group-focus-within/nav-row:opacity-100 group-hover/nav-row:opacity-100 aria-expanded:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground";
 const ROW_COUNT_UNDER_ACTION =
-  "md:group-hover/nav-row:opacity-0 md:group-focus-within/nav-row:opacity-0 md:group-has-[[data-sidebar=menu-action][aria-expanded=true]]/nav-row:opacity-0 in-data-[mobile=true]:right-7";
+  "md:group-hover/nav-row:opacity-0 md:group-focus-within/nav-row:opacity-0 md:[[data-sidebar=menu-action][aria-expanded=true]~&]:opacity-0 in-data-[mobile=true]:right-7";
 
 // O filho repete o item: a mesma pílula sem área morta e o mesmo fundo de
 // hover e de ativo, com o texto na coluna do rótulo do pai (8 de padding, 18
 // de ícone e 8 de gap).
 const SUB_BUTTON =
-  "h-9 border-y-2 border-transparent bg-clip-padding pl-8.5 rounded-md squircle:rounded-xl corner-squircle hover:bg-sidebar-accent/70 active:bg-sidebar-accent/70 data-active:bg-sidebar-accent/70 dark:data-active:bg-sidebar-accent/50 focus-visible:ring-inset group-has-data-[sidebar=menu-action]/menu-sub-item:pr-8 in-data-[mobile=true]:h-12";
+  "h-9 border-y-2 border-transparent bg-clip-padding pl-8.5 rounded-md squircle:rounded-xl corner-squircle hover:bg-sidebar-accent/70 active:bg-sidebar-accent/70 data-active:bg-sidebar-accent/70 dark:data-active:bg-sidebar-accent/50 focus-visible:ring-inset in-data-[mobile=true]:h-12";
 const SUB_ACTION =
   "top-2 in-data-[mobile=true]:top-3.5 md:opacity-0 group-focus-within/menu-sub-item:opacity-100 group-hover/menu-sub-item:opacity-100 aria-expanded:opacity-100";
 
@@ -279,6 +286,7 @@ export function NavLink({
         className={cn(
           NAV_BUTTON,
           bar && "w-auto",
+          count !== undefined && COUNT_CORNER,
           count !== undefined && menu && BOTH_IN_DRAWER,
         )}
       >
@@ -297,12 +305,6 @@ export function NavLink({
         {item.external === "tab" && !disabled && <TabMark />}
         {badge && !bar && <RailDot badge={badge} />}
       </SidebarMenuButton>
-      {count !== undefined && (
-        <CountBadge
-          count={count}
-          beside={menu ? COUNT_UNDER_ACTION : undefined}
-        />
-      )}
       {menu && (
         <ItemMenu
           label={item.label}
@@ -310,6 +312,12 @@ export function NavLink({
           trigger={SIDE_TOP}
           showOnHover
           bar={bar}
+        />
+      )}
+      {count !== undefined && (
+        <CountBadge
+          count={count}
+          beside={menu ? COUNT_UNDER_ACTION : undefined}
         />
       )}
     </SidebarMenuItem>
@@ -376,7 +384,7 @@ function NavSubLink({
       <SidebarMenuSubButton
         isActive={active}
         render={linkElement(item, active)}
-        className={SUB_BUTTON}
+        className={cn(SUB_BUTTON, menu && "pr-8")}
       >
         <span className="min-w-0 flex-1 truncate">{item.label}</span>
         {item.disabled ? (
@@ -434,10 +442,9 @@ function SidebarParent({
                 className={cn(
                   NAV_BUTTON,
                   "group-data-[collapsible=icon]:hidden",
-                  // O ⋯ de um filho também está no li: sem ⋯ próprio, o pai não
-                  // reserva o canto.
-                  !item.menu &&
-                    "group-has-data-[sidebar=menu-action]/menu-item:pr-2",
+                  // O ⋯ de um filho também está no li: sem ⋯ próprio nem
+                  // contagem, o pai não reserva o canto.
+                  count !== undefined ? COUNT_CORNER : !item.menu && "pr-2",
                   count !== undefined && item.menu && BOTH_IN_DRAWER,
                 )}
               />
@@ -495,17 +502,17 @@ function SidebarParent({
               </DropdownMenuContent>
             </DropdownMenu>
           )}
-          {count !== undefined && (
-            <CountBadge
-              count={count}
-              beside={item.menu ? ROW_COUNT_UNDER_ACTION : undefined}
-            />
-          )}
           {item.menu && (
             <ItemMenu
               label={item.label}
               menu={item.menu}
               trigger={cn(SIDE_TOP, ROW_ACTION)}
+            />
+          )}
+          {count !== undefined && (
+            <CountBadge
+              count={count}
+              beside={item.menu ? ROW_COUNT_UNDER_ACTION : undefined}
             />
           )}
         </div>
@@ -539,7 +546,11 @@ function ZoneParent({
           render={
             <SidebarMenuButton
               isActive={childActive}
-              className={cn(NAV_BUTTON, "w-auto")}
+              className={cn(
+                NAV_BUTTON,
+                "w-auto",
+                count !== undefined && COUNT_CORNER,
+              )}
             />
           }
         >
@@ -564,12 +575,6 @@ function ZoneParent({
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      {count !== undefined && (
-        <CountBadge
-          count={count}
-          beside={item.menu ? COUNT_UNDER_ACTION : undefined}
-        />
-      )}
       {item.menu && (
         <ItemMenu
           label={item.label}
@@ -577,6 +582,12 @@ function ZoneParent({
           trigger={SIDE_TOP}
           showOnHover
           bar
+        />
+      )}
+      {count !== undefined && (
+        <CountBadge
+          count={count}
+          beside={item.menu ? COUNT_UNDER_ACTION : undefined}
         />
       )}
     </SidebarMenuItem>

@@ -1,5 +1,5 @@
 // Derivado do Foglamp (https://github.com/foglamp-labs/foglamp, packages/ui/src/components/item.tsx @ 2bc3bb5), Apache-2.0.
-// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*.
+// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*; o Item com descrição passa o alinhamento da mídia por variável; o ItemMedia lê o alinhamento da variável, sem group-has.
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { type VariantProps, cva } from "class-variance-authority";
@@ -37,7 +37,7 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-	"group/item flex w-full flex-wrap items-center rounded-md text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted",
+	"group/item flex w-full flex-wrap items-center rounded-md text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-muted has-data-[slot=item-description]:[--item-media-self:flex-start] has-data-[slot=item-description]:[--item-media-translate:0_calc(var(--spacing)*0.5)]",
 	{
 		variants: {
 			variant: {
@@ -83,7 +83,7 @@ function Item({
 }
 
 const itemMediaVariants = cva(
-	"flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none",
+	"flex shrink-0 items-center justify-center gap-2 [align-self:var(--item-media-self)] [translate:var(--item-media-translate)] [&_svg]:pointer-events-none",
 	{
 		variants: {
 			variant: {

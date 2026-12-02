@@ -1,5 +1,5 @@
 // Derivado do Foglamp (https://github.com/foglamp-labs/foglamp, packages/ui/src/components/sidebar.tsx @ 2bc3bb5), Apache-2.0.
-// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*; hsl() removido do variant outline (os tokens são oklch, hsl(var()) é CSS inválido); idem para --sidebar-accent; SidebarInset sem corner-shape (o Chromium deixa de pintar o conteúdo alto que ele recorta).
+// Modificado por joaodadas/lume: imports reescritos para @/registry/base-vega/*; hsl() removido do variant outline (os tokens são oklch, hsl(var()) é CSS inválido); idem para --sidebar-accent; SidebarInset sem corner-shape (o Chromium deixa de pintar o conteúdo alto que ele recorta); o SidebarMenuItem com ⋯ passa o recuo do botão por variável; o SidebarMenuButton lê o recuo da variável, sem group-has.
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -476,14 +476,17 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 		<li
 			data-slot="sidebar-menu-item"
 			data-sidebar="menu-item"
-			className={cn("group/menu-item relative", className)}
+			className={cn(
+				"group/menu-item relative has-data-[sidebar=menu-action]:[--sidebar-menu-button-pr:calc(var(--spacing)*8)]",
+				className,
+			)}
 			{...props}
 		/>
 	);
 }
 
 const sidebarMenuButtonVariants = cva(
-	"peer/menu-button group/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md squircle:rounded-xl corner-squircle p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent/70 active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground dark:data-active:bg-sidebar-accent/50 data-active:bg-sidebar-accent/70 data-active:text-sidebar-accent-foreground [&_svg]:size-4.5 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+	"peer/menu-button group/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-md squircle:rounded-xl corner-squircle p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] pr-[var(--sidebar-menu-button-pr,calc(var(--spacing)*2))] group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent/70 active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground dark:data-active:bg-sidebar-accent/50 data-active:bg-sidebar-accent/70 data-active:text-sidebar-accent-foreground [&_svg]:size-4.5 [&_svg]:shrink-0 [&>span:last-child]:truncate",
 	{
 		variants: {
 			variant: {

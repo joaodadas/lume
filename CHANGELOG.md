@@ -8,6 +8,20 @@ ou prop nova, major é token removido ou prop quebrada. Cada versão tem uma tag
 joaodadas/lume/<item>#vX.Y.Z`) e atualiza com `--diff` para ver e `--overwrite`
 para aplicar. Quando um item muda de API, a seção traz "Como migrar".
 
+## [Não lançado]
+
+### Corrigido
+
+- Sem `group-has-*` nos itens: `sidebar`, `app-shell`, `avatar`, `command`,
+  `combobox`, `alert`, `alert-dialog`, `field`, `checkbox`, `input-group` e
+  `item`. O Tailwind gera essas classes como um `:has()` no ancestral, e o
+  Chromium passa a recalcular o estilo de boa parte da página a cada mudança
+  do DOM dentro de um grupo. Numa tela da Ashmont com sidebar e gráficos, cada
+  medida de layout custava cerca de 35 ms; sem eles, cerca de 1 ms. A troca
+  mantém o resultado na tela: irmão anterior (`~`) quando a ordem do DOM
+  garante, e variável CSS posta por um `:has()` no próprio grupo quando não
+  garante. Os patches ficam no `scripts/sync-upstream.ts`.
+
 ## [0.4.3] - 2026-11-11
 
 A sidebar do AppShell com o fim da lista claro e a marca do Hub na camada Lyx.
